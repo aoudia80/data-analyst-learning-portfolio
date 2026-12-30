@@ -1,0 +1,26 @@
+Data Analytics Essentials
+There are four key types of data analytics, and each answers a different type of question:
+Descriptive analytics asks, “What happened?”
+Predictive analytics asks, “What might happen in the future?”
+Prescriptive analytics asks, “What should be done next?”
+Diagnostic analytics asks, “Why did this happen?”
+
+The Data Analysis Process: There are many different models of data analytics, we will use the six-step Data Analysis Lifecycle:
+  Ask Question: The analytics process always starts with questions to be answered. Like 
+  Get Data
+  Investigate Data
+  Prepare Data
+  Analyze Data
+  Present Results
+  **Data Analysis Process: Steps & Key Questions**
+ 
+|       Step           |                       Summary                                         |                    Question to Ask                                          |
+______________________________________________________________________________________________________________________________________________________________________________
+| **Ask the question** | Define a simple or complex problem to guide the work.                 | What exact decision or outcome do we need this analysis to answer?          |
+| **Get the data**     | Locate relevant sources and verify there is enough data.              | Where does the needed data live, and is there enough of it?                 |
+| Investigate the data | Check completeness and relevance across formats.                      | Does this data actually cover the right variables, time frame, and gaps?    |
+| **Prepare the data** | Clean errors and reformat data for analysis tools.                    | What blanks, duplicates, or formatting issues will break our tools?         |
+| **Analyze the data** | Use stats, spreadsheets, or visuals to find patterns and conclusions. | Which trends, correlations, or anomalies directly answer the core question? |
+| *Present the results | Share findings and recommendations through reports or charts.         | What visual or summary makes the next action obvious to stakeholders?       |
+    
+  
