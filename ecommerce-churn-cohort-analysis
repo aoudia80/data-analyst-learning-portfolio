@@ -1,0 +1,58 @@
+# E-Commerce Customer Retention & Churn Analysis (Olist)
+
+## Project Overview
+This project analyzes ~100,000 anonymized orders from the **Olist Brazilian E-Commerce Public Dataset** (Kaggle) to identify what drives customer drop-off and repeat purchases. The goal is to translate raw, multi-table transactional data into actionable retention strategies for operations and marketing teams.
+
+## Business Question
+**Which customer cohorts and order experiences—specifically shipping delays, product categories, and review scores—are associated with the steepest drop-off in repeat purchases over a 12-month period?**
+
+## Hypothesis
+Customers who experience a delivery delay on their first order are significantly less likely to make a second purchase within 90 days than customers whose first order arrives on time.
+
+## Business Value
+Acquiring a new customer is more expensive than retaining an existing one. By pinpointing where logistics failures hurt repeat-purchase rates, e-commerce teams can:
+* Prioritize fulfillment improvements on high-delay routes or categories.
+* Trigger targeted retention offers (e.g., apology credits or discounts) immediately after a late delivery.
+* Allocate marketing budgets toward cohorts with the highest long-term lifetime value.
+
+## Data Sources & Key Elements
+**Source:** Olist Brazilian E-Commerce Public Dataset (Kaggle) — relational CSV tables linked by `order_id` and `customer_id`.
+
+**Core Variables Analyzed:**
+* `customer_unique_id` & `customer_id` — Distinguishing unique repeat buyers across orders *(note: `customer_id` resets per order in Olist, so grouping by `customer_unique_id` is required for accurate retention tracking).*
+* `order_id` & `order_status` — Filtering for completed, delivered transactions.
+* `order_purchase_timestamp` — Grouping customers into monthly acquisition cohorts.
+* `order_delivered_customer_date` vs. `order_estimated_delivery_date` — Calculating shipping delays in days.
+* `product_category_name`, `price`, & `freight_value` — Measuring category performance and total order value.
+* `review_score` — Evaluating customer satisfaction (1–5 scale).
+* `customer_city` & `customer_state` — Identifying regional shipping bottlenecks.
+
+## Methodology
+1. **Data Collection & Integration:** Merged core relational tables (`orders`, `customers`, `order_items`, `order_reviews`) on primary/foreign keys.
+2. **Data Cleaning:** Handled missing delivery timestamps, standardized date formats, filtered canceled/unavailable orders, and deduplicated review entries.
+3. **Feature Engineering:** Created `is_late` (boolean delivery delay flag), `delay_days` (numeric difference between actual and estimated delivery), and `order_month` (cohort timestamp).
+4. **Descriptive & Cohort Analysis:** Measured monthly repeat-purchase rates and compared 90-day retention across on-time vs. delayed first orders.
+
+## Tools Used
+* **Data Cleaning & Analysis:** Python (Pandas, Jupyter Notebook) / SQL / Microsoft Excel *(keep only the tools you use)*
+* **Visualization:** [Tableau / Power BI / Matplotlib & Seaborn]
+* **Version Control:** GitHub
+
+## Key Findings *(Update after running your analysis)*
+* **[Finding 1]:** *e.g., X% of first-time buyers experienced a shipping delay, and their 90-day repeat-purchase rate was Y% lower than on-time buyers.*
+* **[Finding 2]:** *e.g., Orders in [Category Name] had the highest average delay (X days) and lowest average review score (Y/5).*
+* **[Finding 3]:** *e.g., Repeat purchases drop off sharpest between Month 1 and Month 2 across all cohorts.*
+
+## Recommendations *(Update based on your findings)*
+* **Fix high-impact delays:** Focus carrier negotiations or regional warehousing on `[State/Region]` and `[Category Name]`.
+* **Automate service recovery:** Trigger an automated apology email and discount code whenever an order exceeds its estimated delivery date by `[X]` days.
+
+## Repository Structure
+```text
+├── data/               # Raw & cleaned dataset instructions (large CSVs excluded via .gitignore)
+├── notebooks/          # Jupyter Notebooks for cleaning, EDA, and cohort analysis
+├── visuals/            # Exported charts and dashboard screenshots
+└── README.md           # Project documentation and business summary
+
+
+
